@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>샘표식품 면접가이드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
+        .sempio-red { color: #E30613; }
+        .sempio-bg-red { background-color: #E30613; }
+        .tab-active { border-color: #E30613; color: #E30613; font-weight: 700; background-color: #FEF2F2; }
+        .inner-tab-active { background-color: #E30613; color: white; }
+        /* 네비게이션 고정용 여백 */
+        main { padding-top: 70px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- 상단 고정 네비게이션 (알약 버튼) -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar">
+            <a href="#section-intro" class="px-4 py-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1">🏠 홈</a>
+            <a href="#section-type" class="px-4 py-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1">📝 면접유형</a>
+            <a href="#section-place" class="px-4 py-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1">📍 면접장소</a>
+            <a href="#section-tip" class="px-4 py-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1">🍯 준비팁 & 인재상</a>
+            <a href="#section-faq" class="px-4 py-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1">🤔 FAQ</a>
+        </div>
+    </nav>
+
+    <!-- Header / Intro -->
+    <header id="section-intro" class="bg-white border-b border-gray-200 mt-12">
+        <div class="max-w-4xl mx-auto px-4 py-10 text-center">
+            <h1 class="text-3xl font-bold tracking-tight md:text-4xl mb-4">
+                <span class="sempio-red">[샘표식품 면접가이드]</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-6 font-medium">안녕하세요! 샘표식품 인사팀 채용 담당자입니다. 🤗</p>
+            <p class="text-sm text-gray-500 max-w-xl mx-auto mb-6 leading-relaxed">면접을 앞두고 많이 떨리고 긴장되실 텐데요. 그동안의 노력과 열정이 좋은 결과로 이어지기를 바라며, 역량을 충분히 발휘하실 수 있도록 가이드를 준비했습니다.</p>
+            <div class="bg-red-50 text-gray-700 border-l-4 border-red-500 p-4 rounded-r-lg max-w-2xl mx-auto text-left text-sm leading-relaxed shadow-sm">
+                <p class="font-bold mb-1"><i class="fa-solid fa-lightbulb sempio-red mr-1"></i> 유의 사항</p>
+                <p>본 가이드는 2025년 11월 기준으로 작성되었습니다. 면접대상자를 위한 안내자료이므로 타인에게 공유하지 마시고 지원자 본인의 면접준비를 위해서만 참고해 주세요!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pb-20 space-y-12">
+
+        <!-- Section 1: 면접 유형 (아코디언 스타일) -->
+        <section id="section-type" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 scroll-mt-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-2 pb-3 border-b border-gray-100">
+                <i class="fa-solid fa-square-check sempio-red mr-2"></i>샘표식품의 면접유형에 대해서 알려드립니다!
+            </h2>
+            <p class="text-gray-600 text-sm mb-6">항목을 클릭하시면 상세 면접 목적과 진행 방식을 확인하실 수 있습니다.</p>
+
+            <div class="space-y-3">
+                <!-- 실무면접 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-gray-50">
+                    <button onclick="toggleTypeFaq('type-1')" class="w-full text-left px-5 py-4 font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full">1차 면접</span>
+                            <span>📝 실무면접</span>
+                        </div>
+                        <i id="type-icon-1" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="type-ans-1" class="hidden px-6 py-5 bg-white border-t border-gray-100 text-sm space-y-3 text-gray-700">
+                        <p>🎯 <strong>목적:</strong> 실무수행에 필요한 직무역량, 업무전문성을 평가</p>
+                        <p>👥 <strong>면접위원:</strong> 지원직무의 현업부서장 및 본부장 (상황에 따라 실무자 추가 배석 가능)</p>
+                        <p>⚙️ <strong>진행 방식:</strong> 직무역량을 평가할 수 있는 과제수행 면접 + 입사지원서 기반 질의응답</p>
+                        <div class="bg-gray-50 p-3 rounded-lg text-xs leading-relaxed space-y-1">
+                            <p>• 실제 업무 상황과 연관된 자료 또는 과제 사전 제공 후 자료 작성 or 즉석에서 의견 발표</p>
+                            <p>• 지원동기, 이직(희망)사유, 프로젝트 경험, 보유 스킬 등에 대한 Q&A 추가 진행</p>
+                            <p class="text-red-600 font-medium mt-1">⭐ 오송 기술연구소 지원자의 경우 본인의 연구과제에 대한 PT면접 + 1 : 1 심층면접 진행 (최대 4시간 소요 가능)</p>
+                            <p class="text-gray-500 pl-2">• 1:1 심층면접은 면접위원별 과제풀이 형태로 진행되며 일반적인 실험설계 및 검증역량 평가</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 인사면접 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-gray-50">
+                    <button onclick="toggleTypeFaq('type-2')" class="w-full text-left px-5 py-4 font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2.5 py-0.5 rounded-full">1차 또는 2차 면접</span>
+                            <span>👥 인사면접</span>
+                        </div>
+                        <i id="type-icon-2" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="type-ans-2" class="hidden px-6 py-5 bg-white border-t border-gray-100 text-sm space-y-2 text-gray-700">
+                        <p>🎯 <strong>목적:</strong> 입사 지원 동기, 이직 고려 사유, 인성 및 가치관, 팀웍, 조직적합도 등에 대해 확인</p>
+                        <p>👥 <strong>면접관:</strong> 인사팀 채용담당자와 1:1로 진행</p>
+                        <p>⏳ <strong>소요시간:</strong> 이력서 기반 질의응답으로 진행되며 30분 내외 소요</p>
+                        <p class="text-xs text-gray-500 bg-gray-50 p-2 rounded">※ 지원 직무별, 내부 채용 프로세스 일정 상 2차 면접 일정에 진행될 수 있음</p>
+                    </div>
+                </div>
+
+                <!-- 임원면접 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-gray-50">
+                    <button onclick="toggleTypeFaq('type-3')" class="w-full text-left px-5 py-4 font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-black text-white text-xs px-2.5 py-0.5 rounded-full">최종면접</span>
+                            <span>🏢 임원면접</span>
+                        </div>
+                        <i id="type-icon-3" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="type-ans-3" class="hidden px-6 py-5 bg-white border-t border-gray-100 text-sm space-y-3 text-gray-700">
+                        <p>🎯 <strong>목적:</strong> 회사 비전과 인재상 적합 여부, 직무적합도 최종 확인</p>
+                        <p>👥 <strong>면접관:</strong> 임원 (정규직 : CEO / 계약직 : 인사담당임원)</p>
+                        <p>⚙️ <strong>주요 내용:</strong> 이전 직장에서의 업무성과, 성장 가능성, 업계 동향 이해, 회사 인재상과의 일치 여부 검증</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-gray-50 p-3 rounded-lg">
+                            <div class="bg-white p-2 rounded shadow-xs">💼 <strong>정규직 지원자:</strong> 서울 본사 대면면접</div>
+                            <div class="bg-white p-2 rounded shadow-xs">💻 <strong>계약직 지원자:</strong> 화상 면접 진행</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 면접 장소 안내 (근무지 탭 + 상세 교통수단 탭 + 최신 전경 이미지 매칭) -->
+        <section id="section-place" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 scroll-mt-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-2 pb-3 border-b border-gray-100">
+                <i class="fa-solid fa-map-location-dot sempio-red mr-2"></i>샘표식품 면접은 어디서 진행되나요?
+            </h2>
+            <p class="text-gray-600 text-sm mb-6">대면 면접은 직무별로 장소가 상이합니다. 아래 대면 근무지 탭 또는 화상면접 안내 탭을 선택해 주세요.</p>
+
+            <!-- 1차 근무지 대형 탭 -->
+            <div class="flex flex-wrap gap-1.5 bg-gray-100 p-1 rounded-xl mb-6">
+                <button onclick="switchMainTab('seoul')" id="tab-seoul" class="main-tab-btn flex-1 min-w-[100px] text-center py-2 text-sm font-medium rounded-lg tab-active transition-all focus:outline-none">서울 본사</button>
+                <button onclick="switchMainTab('osong')" id="tab-osong" class="main-tab-btn flex-1 min-w-[100px] text-center py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all focus:outline-none">오송 R&D</button>
+                <button onclick="switchMainTab('icheon')" id="tab-icheon" class="main-tab-btn flex-1 min-w-[100px] text-center py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all focus:outline-none">이천공장</button>
+                <button onclick="switchMainTab('yeongdong')" id="tab-yeongdong" class="main-tab-btn flex-1 min-w-[100px] text-center py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all focus:outline-none">영동공장</button>
+                <button onclick="switchMainTab('online')" id="tab-online" class="main-tab-btn flex-1 min-w-[100px] text-center py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all focus:outline-none">💻 화상면접</button>
+            </div>
+
+            <!-- 1차 탭 콘텐츠 영역 -->
+            <div id="main-tab-contents">
+                
+                <!-- 서울 본사 -->
+                <div id="content-seoul" class="main-tab-content space-y-4">
+                    <img src="image_2.jpg" alt="서울 본사" class="w-full h-60 object-cover rounded-xl border border-gray-100 shadow-xs">
+                    <div class="text-xs md:text-sm bg-gray-50 p-4 rounded-xl space-y-1">
+                        <p>🏢 <strong>주소:</strong> (04557) 서울특별시 중구 충무로2, (매일경제신문사빌딩) 샘표식품(주)</p>
+                        <p>☎️ <strong>전화:</strong> 02-3393-5500</p>
+                        <p class="sempio-red font-medium">✅ 본사 10층으로 면접 시작 10분 전까지 도착 부탁드립니다! 😊</p>
+                        <p class="text-gray-500 text-xs">※ 최종(임원)면접은 지원직무와 관계없이 모두 서울 본사에서 진행됩니다.</p>
+                    </div>
+                    <!-- 내부 세부 교통수단 탭 -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <div class="flex gap-2 mb-3 border-b border-gray-100 pb-2">
+                            <button onclick="switchInnerTab('seoul', 'subway')" id="inner-tab-seoul-subway" class="inner-tab-btn-seoul px-3 py-1 text-xs font-bold rounded-md inner-tab-active">🚊 지하철 안내</button>
+                            <button onclick="switchInnerTab('seoul', 'bus')" id="inner-tab-seoul-bus" class="inner-tab-btn-seoul px-3 py-1 text-xs font-bold rounded-md bg-gray-100 text-gray-600">🚌 버스 노선 안내</button>
+                        </div>
+                        <div id="inner-content-seoul-subway" class="inner-content-seoul text-sm text-gray-700">
+                            <strong>3, 4호선 충무로역</strong> 하차 후 <strong>7번 출구 바로 앞</strong> 건물입니다.
+                        </div>
+                        <div id="inner-content-seoul-bus" class="inner-content-seoul hidden text-xs text-gray-600 space-y-2">
+                            <p>• <strong>대한극장 앞 (2번 출구):</strong> 104, 421, 463, 507, N16</p>
+                            <p>• <strong>퇴계로 3가. 한옥마을. 한국의 집 (4번 출구):</strong> 104, 421, 463, 507, N16</p>
+                            <p>• <strong>퇴계로 3가. 한옥마을. 한국의 집 (5번 출구):</strong> 104, 105, 140, 421, 463, 507, 604, N16</p>
+                            <p>• <strong>구)매일경제 앞 (7번 출구):</strong> 604, 7011</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오송 R&D센터 -->
+                <div id="content-osong" class="main-tab-content hidden space-y-4">
+                    <img src="image 1_2.jpg" alt="오송 R&D센터" class="w-full h-60 object-cover rounded-xl border border-gray-100 shadow-xs">
+                    <div class="text-xs md:text-sm bg-gray-50 p-4 rounded-xl space-y-1">
+                        <p>🏢 <strong>주소:</strong> (28156) 충청북도 청주시 흥덕구 오송읍 오송생명4로 183 샘표 우리발효연구중심</p>
+                        <p>☎️ <strong>전화:</strong> 043) 249-6300</p>
+                        <p class="sempio-red font-medium">✅ 연구소 도착 후 입구 경비실에서 면접자임을 밝히시면 안내해 드립니다! 🙂</p>
+                    </div>
+                    <!-- 내부 세부 교통수단 탭 -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <div class="flex gap-2 mb-3 border-b border-gray-100 pb-2">
+                            <button onclick="switchInnerTab('osong', 'public')" id="inner-tab-osong-public" class="inner-tab-btn-osong px-3 py-1 text-xs font-bold rounded-md inner-tab-active">🚊 KTX 및 셔틀버스</button>
+                            <button onclick="switchInnerTab('osong', 'car')" id="inner-tab-osong-car" class="inner-tab-btn-osong px-3 py-1 text-xs font-bold rounded-md bg-gray-100 text-gray-600">🚌 자가차량 이용</button>
+                        </div>
+                        <div id="inner-content-osong-public" class="inner-content-osong text-xs text-gray-700 space-y-2">
+                            <p>• KTX 오송역 하차 후 <strong>샘표 셔틀버스</strong> 승차 이동</p>
+                            <p>• <strong>셔틀 타는 곳:</strong> 오송역 승하차장 3번 출구 앞 일반버스 승강장</p>
+                            <p class="text-red-600">• <strong>출발 시간:</strong> 오전 7시 45분 / 오전 8시 08분 / 오후 12시 35분 (KTX 시간에 따라 변동 가능)</p>
+                        </div>
+                        <div id="inner-content-osong-car" class="inner-content-osong hidden text-xs text-gray-600 space-y-2">
+                            <p>① 청주 IC 출발 조치원 방면(3.5km) -> 고가도로 우측길(500m) 우회전(오송 생명과학단지) -> 에스오일 주유소 우회전 -> 1.7km 직진 후 삼거리 우회전 -> 사거리 좌회전</p>
+                            <p>② 조치원역 출발 청주 방면 -> 고가도로 우측길 좌회전(오송 생명과학단지) -> 에스오일 주유소 우회전 -> 삼거리 우회전 -> 사거리 좌회전</p>
+                            <p class="text-gray-500 font-medium">※ 내비게이션 검색어: 식품의약품안전처(동문) 또는 결핵연구원 검색</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 이천공장 -->
+                <div id="content-icheon" class="main-tab-content hidden space-y-4">
+                    <img src="image 2_2.jpg" alt="이천공장" class="w-full h-60 object-cover rounded-xl border border-gray-100 shadow-xs">
+                    <div class="text-xs md:text-sm bg-gray-50 p-4 rounded-xl space-y-1">
+                        <p>🏭 <strong>주소:</strong> (17396) 경기도 이천시 호법면 이섭대천로 58 샘표식품(주) 이천공장</p>
+                        <p>☎️ <strong>전화:</strong> 031) 644-4700</p>
+                        <p class="sempio-red font-medium">✅ 공장 도착 후 입구 경비실에서 면접자임을 말씀해 주세요! 🙂</p>
+                    </div>
+                    <!-- 내부 세부 교통수단 탭 -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <div class="flex gap-2 mb-3 border-b border-gray-100 pb-2">
+                            <button onclick="switchInnerTab('icheon', 'public')" id="inner-tab-icheon-public" class="inner-tab-btn-icheon px-3 py-1 text-xs font-bold rounded-md inner-tab-active">🚊 대중교통(고속버스)</button>
+                            <button onclick="switchInnerTab('icheon', 'car')" id="inner-tab-icheon-car" class="inner-tab-btn-icheon px-3 py-1 text-xs font-bold rounded-md bg-gray-100 text-gray-600">🚌 자가차량 이용</button>
+                        </div>
+                        <div id="inner-content-icheon-public" class="inner-content-icheon text-xs text-gray-700 space-y-1">
+                            <p>• 동서울 터미널 또는 강남 고속버스터미널에서 이천행 버스 탑승 (약 1시간 소요)</p>
+                            <p>• 이천 시외버스터미널 하차 후 -> <strong>매곡리행 버스</strong> 환승 이용 (약 20분 소요)</p>
+                        </div>
+                        <div id="inner-content-icheon-car" class="inner-content-icheon hidden text-xs text-gray-600 space-y-2">
+                            <p>• <strong>중부고속도로:</strong> 호법교차로 -> 영동고속도로 수원방향 -> 덕평IC 이용 -> 좌회전 후 4km 직진 -> 매곡교차로에서 좌회전</p>
+                            <p>• <strong>경부고속도로:</strong> 신갈교차로 -> 영동고속도로 진입 -> 40km 직진 후 덕평IC 이용 -> 좌회전 후 4km 직진 -> 매곡교차로에서 좌회전</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 영동공장 -->
+                <div id="content-yeongdong" class="main-tab-content hidden space-y-4">
+                    <img src="fdfa9651-c1b5-4363-a1ee-af66605ea51f_2.jpg" alt="영동공장" class="w-full h-60 object-cover rounded-xl border border-gray-100 shadow-xs">
+                    <div class="text-xs md:text-sm bg-gray-50 p-4 rounded-xl space-y-1">
+                        <p>🏭 <strong>주소:</strong> (29100) 충청북도 영동군 용산면 용심로 892 샘표식품(주) 영동공장</p>
+                        <p>☎️ <strong>전화:</strong> 043) 740-8209</p>
+                        <p class="sempio-red font-medium">✅ 도착 후 담당자 안내를 받으시거나, 찾기 어려우실 경우 02-3393-5400으로 연락바랍니다.</p>
+                    </div>
+                    <!-- 내부 세부 교통수단 탭 -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <div class="flex gap-2 mb-3 border-b border-gray-100 pb-2">
+                            <button onclick="switchInnerTab('yeongdong', 'public')" id="inner-tab-yeongdong-public" class="inner-tab-btn-yeongdong px-3 py-1 text-xs font-bold rounded-md inner-tab-active">🚊 열차 및 버스</button>
+                            <button onclick="switchInnerTab('yeongdong', 'car')" id="inner-tab-yeongdong-car" class="inner-tab-btn-yeongdong px-3 py-1 text-xs font-bold rounded-md bg-gray-100 text-gray-600">🚌 자가차량 이용</button>
+                        </div>
+                        <div id="inner-content-yeongdong-public" class="inner-content-yeongdong text-xs text-gray-700">
+                            경부선 열차 <strong>영동역 하차</strong> -> 영동역 시내버스 정류장에서 <strong>용산행 버스</strong> 탑승 -> 용산면 하차 후 택시 이용
+                        </div>
+                        <div id="inner-content-yeongdong-car" class="inner-content-yeongdong hidden text-xs text-gray-600">
+                            경부고속도로 <strong>영동IC 이용</strong> -> 우회전 후 100m 직진 -> 삼거리에서 좌회전 후 직진 -> 샘표 영동공장
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 화상 면접 (체크리스트 + 진행 바) -->
+                <div id="content-online" class="main-tab-content hidden space-y-4">
+                    <div class="bg-blue-50/70 p-5 rounded-xl border border-blue-100">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-sm font-bold text-gray-900"><i class="fa-solid fa-video text-blue-600 mr-1"></i> 팀즈(Teams) 화상면접 자가 진단</p>
+                            <span id="progress-text" class="text-xs font-bold text-blue-700">0% 완료</span>
+                        </div>
+                        <!-- 진행 바 -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4 overflow-hidden">
+                            <div id="progress-bar" class="bg-blue-600 h-2.5 w-0 transition-all duration-300"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs md:text-sm">
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">PC / 노트북 / 핸드폰</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">PC / 노트북 카메라</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">마이크 / 내장 마이크</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">이어폰 지참 (하울링 방지)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">마우스 정상 작동</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white p-3 rounded-lg border border-gray-200 cursor-pointer shadow-xs select-none">
+                                <input type="checkbox" class="todo-item w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" onclick="updateProgress(this)">
+                                <span class="text-gray-700">키보드 정상 작동</span>
+                            </label>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 leading-relaxed bg-white p-3 rounded-lg border border-gray-100">
+                            💡 외부 스피커 연동 시 소리 증폭 현상(하울링)이 유발될 우려가 있으니 이어폰 사용을 적극 권장하며, 사전에 팀즈 링크를 눌러 마이크와 카메라가 정상 송출되는지 체크하세요.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 준비 팁, 인재상 및 참고자료 카드 정돈 -->
+        <section id="section-tip" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 scroll-mt-16 space-y-10">
+            <div>
+                <h2 class="text-xl md:text-2xl font-bold mb-2 pb-3 border-b border-gray-100">
+                    <i class="fa-solid fa-wand-magic-sparkles sempio-red mr-2"></i>면접 준비, 채용담당자가 전하는 꿀팁! 🍯
+                </h2>
+                <div class="space-y-4 text-sm leading-relaxed mt-4">
+                    <div class="p-4 bg-gray-50 rounded-xl"><strong class="text-gray-900 block mb-1">TIP 1️⃣ 성과보다는 해결 과정에 초점을 맞추세요.</strong> 실무면접은 본인의 업무성과 단순 나열보다는 성과를 이루는 과정에서의 극복 경험, 배운 점을 입체적으로 복기해 보는 것이 좋습니다. 인사면접은 진솔한 대화를 통해 본인의 강점과 잠재력을 보여주는 편안한 분위기의 시간입니다.</div>
+                    <div class="p-4 bg-gray-50 rounded-xl"><strong class="text-gray-900 block mb-1">TIP 3️⃣ 실무 과제 전형은 논리적 프로세스가 중요합니다.</strong> 질문지의 텍스트 요구사항과 의도를 명확하게 이해하는 게 최우선이며, 자신이 왜 이 답변 로직을 도출했는지 논리적 사고력을 자신감 있게 보여주세요.</div>
+                    <div class="p-4 bg-gray-50 rounded-xl"><strong class="text-gray-900 block mb-1">TIP 5️⃣ 모르는 질문엔 솔직해지세요.</strong> 모든 질문에 완벽할 수 없습니다. 예상치 못한 상황에서도 깊게 심호흡하고 차분히 생각할 시간을 구하거나, 모르는 것은 솔직히 인정하는 진정성이 깊은 인상을 남깁니다.</div>
+                </div>
+            </div>
+
+            <!-- 인재상 카드 섹션 -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 text-gray-900"><i class="fa-solid fa-users text-red-500 mr-2"></i>TIP 4️⃣ 샘표식품이 추구하는 세 가지 인재상</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-xs md:text-sm">
+                    <div class="border border-gray-200 p-4 rounded-xl bg-white shadow-2xs hover:shadow-xs transition-all">
+                        <div class="text-xl mb-2">🔥</div>
+                        <h4 class="font-bold text-gray-900 mb-1">열정 있는 사람</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed">최선을 다해 맡은 일에 몰두하고 끊임없이 업무를 개선하려는 자세를 가진 인재</p>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-xl bg-white shadow-2xs hover:shadow-xs transition-all">
+                        <div class="text-xl mb-2">🌿</div>
+                        <h4 class="font-bold text-gray-900 mb-1">겸손한 사람</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed">내가 모르는 것이 많다는 것을 스스로 인식하고 타인의 의견을 경청하며 배움을 통해 함께 성장하는 인재</p>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-xl bg-white shadow-2xs hover:shadow-xs transition-all">
+                        <div class="text-xl mb-2">🤝</div>
+                        <h4 class="font-bold text-gray-900 mb-1">사심 없는 사람</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed">개인의 이익보다 회사의 이익을 우선하며, 공동의 목표를 위해 투명하고 합리적인 판단을 내리는 인재</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 참고자료 카드 섹션 -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 text-gray-900"><i class="fa-solid fa-link text-red-500 mr-2"></i>TIP 2️⃣ 샘표 알아보기 (공식 링크 및 참고 자료)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                    <a href="https://www.sempio.com/home" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-solid fa-globe text-lg text-blue-600 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">공식 홈페이지</span>
+                    </a>
+                    <a href="https://youtu.be/hcO75BIjlrY" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-brands fa-youtube text-lg text-red-600 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">회사소개 영상</span>
+                    </a>
+                    <a href="https://sempio.recruiter.co.kr/career/jobs" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-solid fa-address-card text-lg text-green-600 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">상세 직무 소개</span>
+                    </a>
+                    <a href="https://brand.naver.com/sempio" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-solid fa-store text-lg text-amber-600 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">새미네 마켓</span>
+                    </a>
+                    <a href="https://semie.cooking/" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-solid fa-utensils text-lg text-orange-500 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">새미네부엌 플랫폼</span>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=DWn3tM7jefk" target="_blank" class="block border p-3 rounded-xl bg-gray-50 hover:bg-red-50 hover:border-red-200 transition-all text-center">
+                        <i class="fa-solid fa-tv text-lg text-purple-600 mb-1 block"></i>
+                        <span class="font-bold text-gray-800">대표이사 인터뷰</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: FAQ 아코디언 -->
+        <section id="section-faq" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 scroll-mt-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 pb-3 border-b border-gray-100">
+                <i class="fa-solid fa-circle-question sempio-red mr-2"></i>샘표식품 면접, 이런 것들이 궁금해요!(FAQ) 🤔
+            </h2>
+
+            <div class="space-y-3">
+                <!-- FAQ 1 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접 예정 시간보다 훨씬 빨리 회사 건물에 도착했어요. 바로 들어가도 될까요?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        네! 회사 내부에 대기하실 수 있는 공간을 마련해두었습니다. 편하게 들어오세요! 😊
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접 시 주차가 가능한가요?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white space-y-1">
+                        <p>근무지별로 상이합니다.</p>
+                        <p>• <strong>본사:</strong> 주차지원 불가</p>
+                        <p>• <strong>오송 연구소 / 이천공장 / 영동공장:</strong> 주차 가능</p>
+                        <p class="text-xs text-gray-400 mt-1">※ 단, 주차 공간이 협소하여 내부 사정에 따라 변동될 수 있으므로 주차가 필요하신 경우 반드시 채용 담당자에게 사전 확인 부탁드립니다!</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접은 다른 지원자들과 함께 보나요? 아니면 혼자 보나요?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        샘표식품은 지원자 한 분 한 분을 소중하게 생각하며, 여러분의 잠재성과 역량을 깊이 있게 이해하고자 <strong>다대일(多:1) 면접</strong>을 기본으로 진행하고 있습니다. 지원직무와 상황에 따라 면접관은 2~4분 정도 참여하며, 경우에 따라 <strong>일대일(1:1) 면접</strong>으로 진행되기도 합니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접은 몇 시간 정도 진행될까요?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        일반적으로 1차 면접은 1시간~2시간 내외(R&D 직군의 경우 최대 4시간 소요 가능), 임원면접은 30분 내외로 진행됩니다. 당일 세부 진행 방식은 채용 담당자가 한 번 더 리드해 드릴 예정입니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(5)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접 시 복장은 어떻게 준비해야 할까요?</span>
+                        <i id="faq-icon-5" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-5" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        샘표식품은 복장으로 지원자를 평가하지 않으며 불이익은 전혀 없습니다. 격식 정장보다는 지원자의 개성을 존중하는 선에서 단정한 <strong>비즈니스 캐주얼</strong>을 권장합니다. 본인이 가장 편안함을 느끼는 복장으로 참여해 주세요.
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(6)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접 일정을 변경하고 싶어요, 가능할까요?</span>
+                        <i id="faq-icon-6" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-6" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        부득이한 사정으로 일정 변경이 필요하신 경우, <strong>면접 전 채용 담당자에게 즉시 연락</strong> 주시면 전형 일정을 최대한 조율할 수 있도록 돕겠습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(7)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 면접 전형 결과 발표일은 언제인가요?</span>
+                        <i id="faq-icon-7" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-7" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white">
+                        신중한 검토 과정을 거쳐 <strong>합/불 여부 관계없이 1~2주 이내</strong> 결과를 안내드리고 있습니다. 발표가 지연될 경우 별도의 안내를 드릴 예정이며, 결과 확인이 지연되는 경우 채용 메일로 편하게 문의해 주세요.
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(8)" class="w-full text-left bg-gray-50 px-5 py-4 text-sm md:text-base font-bold flex justify-between items-center text-gray-900 focus:outline-none hover:bg-gray-100 transition-all">
+                        <span>🤔 최종면접 이후에 레퍼런스 체크를 한다고 들었는데 어떻게 진행되나요?</span>
+                        <i id="faq-icon-8" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-8" class="hidden px-5 py-4 text-sm text-gray-600 border-t border-gray-100 leading-relaxed bg-white space-y-3">
+                        <p>경력직 지원자의 경우 임원면접 진행 후 본인 동의하에 진행 절차를 밟습니다.</p>
+                        <p><strong>1. 추천인 정보 입력:</strong> 지원자가 온라인 링크에 추천인 최소 3인(직장상사 1인 포함 권장, 이전 직장 동료 가능) 직접 입력</p>
+                        <p><strong>2. 답변 작성:</strong> 업무수행능력, 대인관계, 보완점 등 지정 질문지 온라인 답변 작성</p>
+                        <p><strong>3. 비지정 추천인 조회:</strong> 직책자 또는 과차장급 이상 포지션 대상, 지정 추천인 외에 1~2명 추가 섭외 진행(유선). 현재 재직 중인 지원자의 경우 준비 상황이 노출되지 않도록 현 직장 동료는 제외하는 것을 원칙으로 합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-gray-300 rounded-2xl p-6 md:p-8 space-y-6 text-center">
+            <div class="space-y-2">
+                <p class="text-base md:text-lg font-bold text-white">"남은 전형도 무사히 통과하셔서 샘표식품의 일원이 되실 수 있기를 진심으로 기원하겠습니다! 🥰"</p>
+            </div>
+            <hr class="border-gray-800">
+            <div class="flex flex-col md:flex-row justify-between text-xs text-gray-400 space-y-2 md:space-y-0 text-left md:text-center">
+                <div>✉️ <strong>문의처:</strong> recruit@sempio.com</div>
+                <div>📞 <strong>내선번호:</strong> 02-3393-5400</div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JavaScript 동적 제어 스크립트 -->
+    <script>
+        // 1. 면접 유형 아코디언 토글
+        function toggleTypeFaq(idSuffix) {
+            const indexMap = {'type-1': '1', 'type-2': '2', 'type-3': '3'};
+            const idx = indexMap[idSuffix];
+            const ans = document.getElementById(`type-ans-${idx}`);
+            const icon = document.getElementById(`type-icon-${idx}`);
+            
+            if(ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180', 'sempio-red');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180', 'sempio-red');
+            }
+        }
+
+        // 2. 메인 근무지 탭 변환
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.main-tab-btn').forEach(t => {
+                t.classList.remove('tab-active');
+                t.classList.add('text-gray-600');
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('tab-active');
+        }
+
+        // 3. 내부 세부 교통수단 탭 변환
+        function switchInnerTab(locationKey, subTabKey) {
+            document.querySelectorAll(`.inner-content-${locationKey}`).forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll(`.inner-tab-btn-${locationKey}`).forEach(t => {
+                t.classList.remove('inner-tab-active');
+                t.classList.add('bg-gray-100', 'text-gray-600');
+            });
+
+            document.getElementById(`inner-content-${locationKey}-${subTabKey}`).classList.remove('hidden');
+            const targetBtn = document.getElementById(`inner-tab-${locationKey}-${subTabKey}`);
+            targetBtn.classList.add('inner-tab-active');
+            targetBtn.classList.remove('bg-gray-100', 'text-gray-600');
+        }
+
+        // 4. 화상면접 체크박스 게이지 바 연동
+        function updateProgress(checkbox) {
+            const labelText = checkbox.nextElementSibling;
+            if(checkbox.checked) {
+                labelText.classList.add('line-through', 'text-gray-400');
+            } else {
+                labelText.classList.remove('line-through', 'text-gray-400');
+            }
+
+            const total = document.querySelectorAll('.todo-item').length;
+            const checked = document.querySelectorAll('.todo-item:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${percentage}% 완료`;
+        }
+
+        // 5. 일반 FAQ 아코디언 토글
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180', 'sempio-red');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180', 'sempio-red');
+            }
+        }
+    </script>
+</body>
+</html>
